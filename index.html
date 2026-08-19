@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dynamic Spectrum Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="player" id="player">
+
+    <!-- Visualization -->
+    <canvas id="visualizer"></canvas>
+
+    <!-- Top HUD -->
+    <header class="hud">
+
+        <div class="frequency">
+            Band:
+            <span id="frequencyRange">20 - 20,000 Hz</span>
+        </div>
+
+        <div class="hud-buttons">
+            <button id="previous">‹</button>
+            <button id="next">›</button>
+            <button id="stop">×</button>
+        </div>
+
+    </header>
+
+
+    <!-- Meters -->
+    <div class="meters">
+
+        <div class="meter">
+            L:
+            <span id="leftMeter">-60.000 dBFS</span>
+        </div>
+
+        <div class="meter">
+            Δ:
+            <span id="deltaMeter">0.000 dBA</span>
+        </div>
+
+        <div class="meter">
+            R:
+            <span id="rightMeter">-60.000 dBFS</span>
+        </div>
+
+    </div>
+
+
+    <!-- Song information -->
+    <div class="song-info">
+
+        <div id="songTitle">Dreamscape</div>
+        <small id="songArtist">Neon Waves</small>
+
+    </div>
+
+
+    <!-- Progress -->
+    <div class="progress-container" id="progressContainer">
+
+        <div class="progress" id="progress"></div>
+
+    </div>
+
+
+    <!-- Controls -->
+    <div class="controls">
+
+        <button class="round-button" id="upload">
+            ↥
+        </button>
+
+        <button class="round-button play-button" id="play">
+            ▶
+        </button>
+
+        <button class="round-button" id="repeat">
+            ↻
+        </button>
+
+    </div>
+
+
+    <!-- Hidden file picker -->
+    <input
+        type="file"
+        id="fileInput"
+        accept="audio/*"
+        hidden
+    >
+
+
+    <!-- Audio -->
+    <audio id="audio"></audio>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
